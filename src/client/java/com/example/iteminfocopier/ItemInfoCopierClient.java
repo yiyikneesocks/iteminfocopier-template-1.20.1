@@ -35,6 +35,7 @@ public class ItemInfoCopierClient implements ClientModInitializer {
     private boolean wasPressed = false;
     private static final Map<String, Integer> KEY_MAP = new HashMap<>();
     private static final Map<String, String> COPY_CACHE = new HashMap<>();
+    
 
     static {
         // ... (key map initialization remains the same)
@@ -178,9 +179,20 @@ public class ItemInfoCopierClient implements ClientModInitializer {
         NbtCompound nbt = stack.getNbt();
         String nbtString = (nbt != null) ? nbt.toString() : "{}";
 
+        java.util.List<Text> tooltip = stack.getTooltip(player, client.options.advancedItemTooltips ? net.minecraft.client.item.TooltipContext.Default.ADVANCED : net.minecraft.client.item.TooltipContext.Default.BASIC);
+
+        StringBuilder descBuilder = new StringBuilder();
+        for (int i = 1; i < tooltip.size(); i++) {
+            descBuilder.append(tooltip.get(i).getString());
+            if (i < tooltip.size() - 1) {
+                descBuilder.append("\n");
+            }
+        }
+        String description = descBuilder.toString();
+
         StringBuilder allInfoBuilder = new StringBuilder();
 
-        client.keyboard.setClipboard(registryId);
+        client.keyboard.setClipboard(displayName + "\n" + description);
         client.getSoundManager().play(PositionedSoundInstance.master(SoundEvents.UI_BUTTON_CLICK, 1.2f));
 
         player.sendMessage(Text.literal("\n" + getI18n(isZh, "§b[物品信息复制] ", "§b[Item Info Copy] ") + "§f" + displayName), false);
@@ -205,6 +217,11 @@ public class ItemInfoCopierClient implements ClientModInitializer {
         if (CONFIG.copyNumericId) {
             player.sendMessage(createCopyableLineWithCommand(getI18n(isZh, "数字 ID", "Numeric ID"), String.valueOf(rawId), isZh), false);
             allInfoBuilder.append("RawID: ").append(rawId).append("\n");
+        }
+
+        if (CONFIG.copyDesc && description != null) {
+            player.sendMessage(createCopyableLineWithCommand("Description", description, isZh), false);
+            allInfoBuilder.append("Description: ").append(description);
         }
 
         if (CONFIG.copyNbt && nbt != null) {
