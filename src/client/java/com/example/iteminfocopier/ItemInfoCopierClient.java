@@ -191,8 +191,11 @@ public class ItemInfoCopierClient implements ClientModInitializer {
         String description = descBuilder.toString();
 
         StringBuilder allInfoBuilder = new StringBuilder();
-
-        client.keyboard.setClipboard(displayName + "\n" + description);
+        if(CONFIG.copyDesc && description != null) {
+            client.keyboard.setClipboard(displayName + "\n" + description);
+        } else {
+            client.keyboard.setClipboard(displayName);
+        }
         client.getSoundManager().play(PositionedSoundInstance.master(SoundEvents.UI_BUTTON_CLICK, 1.2f));
 
         player.sendMessage(Text.literal("\n" + getI18n(isZh, "§b[物品信息复制] ", "§b[Item Info Copy] ") + "§f" + displayName), false);
