@@ -60,6 +60,11 @@ public final class HotkeyConfigScreen {
                 .setSaveConsumer(newValue -> ItemInfoCopierClient.CONFIG.copyNumericId = newValue)
                 .build());
 
+        general.addEntry(entryBuilder.startBooleanToggle(Text.translatable("option.iteminfocopier.copyDesc"), ItemInfoCopierClient.CONFIG.copyDesc)
+                .setDefaultValue(true)
+                .setSaveConsumer(newValue -> ItemInfoCopierClient.CONFIG.copyDesc = newValue)
+                .build());
+
         general.addEntry(entryBuilder.startBooleanToggle(Text.translatable("option.iteminfocopier.copyNbt"), ItemInfoCopierClient.CONFIG.copyNbt)
                 .setDefaultValue(true)
                 .setSaveConsumer(newValue -> ItemInfoCopierClient.CONFIG.copyNbt = newValue)

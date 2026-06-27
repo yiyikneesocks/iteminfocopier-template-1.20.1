@@ -25,6 +25,7 @@ public class IICConfig {
     public boolean copyItemId = true;
     public boolean copyTranslationKey = true;
     public boolean copyNumericId = true;
+    public boolean copyDesc = true;
     public boolean copyNbt = true;
     public String copyHotkey = "";
 
